@@ -24,3 +24,14 @@
     /no-such-page:  404 Not Found, Server: Apache/2.4.71, ...
 - מסקנה: את שתי התשובות שולח Apache, אבל רק הדף הראשי עבר דרך PHP. ב-404 אין X-Powered-By ואין עוגייה, כלומר Apache ייצר את דף השגיאה בעצמו.
 - הצעד הבא: למצוא את דף הסטטוס של A1.1. לפי הכיוון במשימה, אין אליו קישור מהדף הראשי, ולכן מתחילים מהקובץ שבו האתר מבקש ממנועי חיפוש לא לסרוק דפים (/robots.txt).
+
+## שירות HTTP בפורט 80 בשרתי הטווח
+- פקודה (attacker): curl -sS -o /dev/null -w "%{http_code} %{content_type}\n" http://<host>/
+  עבור portal, files, legacy, dc
+- פלט:
+    portal: 200 text/html; charset=UTF-8
+    legacy: 200 text/html
+    files: curl: (7) Failed to connect to files:80 after 5 ms: Could not connect to server
+    dc: curl: (7) Failed to connect to dc:80 after 3 ms: Could not connect to server
+- מסקנה: ל-portal ול-legacy יש שרת web בפורט 80. ב-files וב-dc השם מתורגם והחיבור נדחה מיד, כלומר השרתים עונים אבל אין להם HTTP בפורט 80. זה לא אומר אילו שירותים כן רצים עליהם.
+- הצעד הבא: לבדוק פורטים אחרים ב-files וב-dc.
