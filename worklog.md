@@ -44,3 +44,13 @@
     Disallow: /status.php
 - מסקנה: האתר מבקש ממנועי חיפוש לא לסרוק שני דפים, admin.php ו-status.php, ושניהם לא מקושרים מהדף הראשי. זה לא מוכיח שהם קיימים או נגישים.
 - הצעד הבא: לבקש את status.php, דף הסטטוס של A1.1. את admin.php לבדוק בהמשך.
+
+## A1.1: דף הסטטוס של הפורטל
+- פקודה (attacker): curl -s http://portal/status.php
+- פלט:
+    {"status":"ok","service":"portal","reference":"EP{...}"}
+- פקודה (מחשב): docker compose exec judge rampart submit 'EP{...}'
+- פלט:
+    Correct: A1.1 - Range is up: portal status page
+- מסקנה: status.php נגיש בלי הזדהות ומחזיר JSON עם הדגל בשדה reference, והשופט קיבל אותו.
+- הצעד הבא: לבדוק את admin.php, הדף השני שמופיע ב-robots.txt.
