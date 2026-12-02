@@ -35,3 +35,12 @@
     dc: curl: (7) Failed to connect to dc:80 after 3 ms: Could not connect to server
 - מסקנה: ל-portal ול-legacy יש שרת web בפורט 80. ב-files וב-dc השם מתורגם והחיבור נדחה מיד, כלומר השרתים עונים אבל אין להם HTTP בפורט 80. זה לא אומר אילו שירותים כן רצים עליהם.
 - הצעד הבא: לבדוק פורטים אחרים ב-files וב-dc.
+
+## הפורטל: robots.txt
+- פקודה (attacker): curl -s http://portal/robots.txt
+- פלט:
+    User-agent: *
+    Disallow: /admin.php
+    Disallow: /status.php
+- מסקנה: האתר מבקש ממנועי חיפוש לא לסרוק שני דפים, admin.php ו-status.php, ושניהם לא מקושרים מהדף הראשי. זה לא מוכיח שהם קיימים או נגישים.
+- הצעד הבא: לבקש את status.php, דף הסטטוס של A1.1. את admin.php לבדוק בהמשך.
