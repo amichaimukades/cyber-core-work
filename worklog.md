@@ -54,3 +54,9 @@
     Correct: A1.1 - Range is up: portal status page
 - מסקנה: status.php נגיש בלי הזדהות ומחזיר JSON עם הדגל בשדה reference, והשופט קיבל אותו.
 - הצעד הבא: לבדוק את admin.php, הדף השני שמופיע ב-robots.txt.
+
+## הפורטל: admin.php
+- פקודה (attacker): curl -s http://portal/admin.php
+- פלט: (ריק)
+- מסקנה: admin.php החזיר גוף ריק ולא את דף ה-404 של Apache, כלומר הדף כנראה קיים. עדיין לא ידוע מה קוד התשובה.
+- הצעד הבא: לבדוק את הכותרות של admin.php עם curl -sI, כדי לראות את קוד התשובה ואם יש הפניה לדף אחר.
